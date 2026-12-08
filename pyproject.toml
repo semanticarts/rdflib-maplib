@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rdflib-maplib"
+version = "0.1.0"
+description = "maplib-backed Store, parsers and serializers for rdflib"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "rdflib>=7.6.0",
+    "maplib>=0.29.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.entry-points."rdf.plugins.store"]
+maplib = "rdflib_maplib.store:MaplibStore"
+
+[project.entry-points."rdf.plugins.parser"]
+ml-ttl = "rdflib_maplib.parser:MaplibTurtleParser"
+ml-turtle = "rdflib_maplib.parser:MaplibTurtleParser"
+ml-nt = "rdflib_maplib.parser:MaplibNTriplesParser"
+ml-ntriples = "rdflib_maplib.parser:MaplibNTriplesParser"
+ml-nquads = "rdflib_maplib.parser:MaplibNQuadsParser"
+ml-trig = "rdflib_maplib.parser:MaplibTriGParser"
+ml-xml = "rdflib_maplib.parser:MaplibRDFXMLParser"
+ml-json-ld = "rdflib_maplib.parser:MaplibJSONLDParser"
+
+[project.entry-points."rdf.plugins.serializer"]
+ml-ttl = "rdflib_maplib.serializer:MaplibTurtleSerializer"
+ml-turtle = "rdflib_maplib.serializer:MaplibTurtleSerializer"
+ml-nt = "rdflib_maplib.serializer:MaplibNTriplesSerializer"
+ml-ntriples = "rdflib_maplib.serializer:MaplibNTriplesSerializer"
+ml-nquads = "rdflib_maplib.serializer:MaplibNQuadsSerializer"
+ml-trig = "rdflib_maplib.serializer:MaplibTriGSerializer"
+ml-xml = "rdflib_maplib.serializer:MaplibRDFXMLSerializer"
+ml-json-ld = "rdflib_maplib.serializer:MaplibJSONLDSerializer"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rdflib_maplib"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
