@@ -77,4 +77,4 @@ jobs:
       - name: Publish
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
-          password: ${{ secrets.PYPI_ONTO_TOOL_TOKEN }}
+          password: ${{ secrets.PYPI_RDFLIB_MAPLIB_TOKEN }}
