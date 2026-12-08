@@ -1,5 +1,3 @@
-import logging
-
 import pytest
 from rdflib import BNode, Dataset, Graph, Literal, URIRef, Variable
 

@@ -3,10 +3,8 @@ import json
 import pytest
 from rdflib import BNode, Dataset, Graph, Literal, URIRef
 from rdflib.compare import isomorphic
-from rdflib.graph import DATASET_DEFAULT_GRAPH_ID
 
 import rdflib_maplib  # noqa: F401
-from rdflib_maplib import MaplibStore
 
 EX = "http://example.org/"
 A, B = URIRef(EX + "a"), URIRef(EX + "b")

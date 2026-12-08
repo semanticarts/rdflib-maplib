@@ -346,7 +346,7 @@ class MaplibStore(Store):
                 if o_bnode:
                     anchor.append(f"?o <{ANCHOR}> ?ol .")
                 for i in range(0, len(values), _VALUES_CHUNK):
-                    chunk = "\n".join(values[i : i + _VALUES_CHUNK])
+                    chunk = "\n".join(values[i:i + _VALUES_CHUNK])
                     self._model.update(
                         f"INSERT {{ GRAPH ?g {{ ?s ?p ?o }} }} WHERE {{\n"
                         f"VALUES (?g {s_var} ?p {o_var}) {{\n{chunk}\n}}\n"
