@@ -149,6 +149,16 @@ comparisons with this in mind:
 - **Tests:** run `pip install -e '.[test]'`, then
   `pytest -W ignore::DeprecationWarning`. The deprecation warnings come from
   rdflib's `ConjunctiveGraph` internals.
+- **CI:** `.github/workflows/ci.yml` runs on every push and pull request,
+  testing Python 3.10–3.14. It runs two flake8 passes: the first fails the build
+  on syntax errors and undefined names, the second reports style at
+  `--max-line-length=127 --max-complexity=10` without failing. Then it runs
+  `pytest --cov=rdflib_maplib`. Run the same commands locally before pushing;
+  `.flake8` excludes `.venv`.
+- **Releases:** pushing a tag `vX.Y.Z` (or `X.Y.Z`) runs the tests, then builds
+  and uploads to PyPI with the `PYPI_ONTO_TOOL_TOKEN` secret. The tag must equal
+  `version` in `pyproject.toml`, or the publish job fails. Bump the version
+  before tagging.
 - **Compare against rdflib's Memory store.** When you change store behaviour,
   check that the same operations give the same results on `store="default"`.
 - **Write SPARQL that addresses graphs explicitly.**

@@ -5,3 +5,5 @@ __pycache__/
 *.maplib
 dist/
 build/
+.coverage
+coverage.xml

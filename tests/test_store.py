@@ -4,7 +4,7 @@ from rdflib import RDF, XSD, BNode, ConjunctiveGraph, Dataset, Graph, Literal, U
 from rdflib.graph import DATASET_DEFAULT_GRAPH_ID
 from rdflib.store import NO_STORE, VALID_STORE
 
-import rdflib_maplib
+import rdflib_maplib  # noqa: F401  (installs the Graph(store=Model) hook)
 from rdflib_maplib import MaplibStore
 
 EX = "http://example.org/"

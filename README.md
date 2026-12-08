@@ -1,13 +1,34 @@
 # rdflib-maplib
 
+[![CI](https://github.com/semanticarts/rdflib-maplib/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/semanticarts/rdflib-maplib/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/rdflib-maplib.svg)](https://pypi.org/project/rdflib-maplib/)
+[![Python versions](https://img.shields.io/pypi/pyversions/rdflib-maplib.svg)](https://pypi.org/project/rdflib-maplib/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/rdflib-maplib.svg)](https://pypistats.org/packages/rdflib-maplib)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/semanticarts/rdflib-maplib/blob/main/LICENSE)
+
 [maplib](https://github.com/DataTreehouse/maplib) as a storage layer for
 [rdflib](https://github.com/RDFLib/rdflib), plus `ml-*` RDF formats that parse and
 serialize with maplib.
 
-Requires rdflib ≥ 7.6.0 and maplib ≥ 0.29.0 (Python ≥ 3.10).
+## Installation
+
+Requires Python ≥ 3.10. Installing the package also installs rdflib ≥ 7.6.0 and
+maplib ≥ 0.29.0.
 
 ```bash
-pip install -e .            # or: pip install -e '.[test]' && pytest
+pip install rdflib-maplib
+```
+
+The package registers itself with rdflib when it's installed, so
+`Graph(store="maplib")` and the `ml-*` formats work without any setup.
+
+### From source
+
+```bash
+git clone https://github.com/semanticarts/rdflib-maplib.git
+cd rdflib-maplib
+pip install -e '.[test]'    # editable install with pytest, pytest-cov and flake8
+pytest
 ```
 
 ## Store
@@ -114,3 +135,7 @@ SPARQL over the same data was about 4× faster in maplib.
   `ml-nquads`, which doesn't do this.
 - **Blank node labels** in data read by maplib (parsers, `Model.read`) are
   assigned by maplib.
+
+## License
+
+MIT. See [LICENSE](https://github.com/semanticarts/rdflib-maplib/blob/main/LICENSE).
